@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>منشئ السيرة الذاتية - التصميم الفاخر</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- الشريط العلوي -->
+  <header class="app-header no-print">
+    <h1>منشئ السيرة الذاتية (CV)</h1>
+    <div class="header-actions">
+      <button id="toggleLangBtn" class="btn-secondary">Français / العربية</button>
+      <button id="resetBtn" class="btn-danger">مسح الكل</button>
+      <button id="printBtn" class="btn-primary">تحميل / طباعة PDF</button>
+    </div>
+  </header>
+
+  <!-- المحتوى الرئيسي -->
+  <main class="container">
+
+    <!-- قسم الاستمارة -->
+    <section class="form-section no-print">
+      <h2>أدخل معلوماتك</h2>
+
+      <div class="input-group">
+        <label for="photoInput" id="labelPhoto">الصورة الشخصية (اختياري)</label>
+        <input type="file" id="photoInput" accept="image/*">
+      </div>
+
+      <div class="input-group">
+        <label for="fullName">الاسم الكامل</label>
+        <input type="text" id="fullName" placeholder="مثال: إيلينا فوينتيس / سرور بحري">
+      </div>
+
+      <div class="input-group">
+        <label for="jobTitle">المسمى الوظيفي</label>
+        <input type="text" id="jobTitle" placeholder="مثال: مديرة مبيعات / مصممة">
+      </div>
+
+      <div class="row">
+        <div class="input-group">
+          <label for="phone">رقم الهاتف</label>
+          <input type="tel" id="phone" placeholder="0550 00 00 00">
+        </div>
+        <div class="input-group">
+          <label for="email">البريد الإلكتروني</label>
+          <input type="email" id="email" placeholder="name@email.com">
+        </div>
+      </div>
+
+      <div class="input-group">
+        <label for="location">العنوان / الولاية</label>
+        <input type="text" id="location" placeholder="مثال: الجزائر العاصمة">
+      </div>
+
+      <div class="input-group">
+        <label for="summary">نبذة عني</label>
+        <textarea id="summary" rows="3" placeholder="اكتب جملتين تعرّف فيها بنفسك وطموحك..."></textarea>
+      </div>
+
+      <div class="input-group">
+        <label for="moreInfo">معلومات إضافية (سطر لكل معلومة)</label>
+        <textarea id="moreInfo" rows="3" placeholder="- رخصة السياقة&#10;- متاح للعمل فوراً&#10;- إمكانية التنقل"></textarea>
+      </div>
+
+      <div class="input-group">
+        <label for="experience">الخبرات المهنية</label>
+        <textarea id="experience" rows="5" placeholder="مثال:&#10;وكيلة تجارية | شركة العقار (2022 - 2025)&#10;- متابعة الزبائن وتحقيق المبيعات&#10;- إعداد العروض وخطط التسويق"></textarea>
+      </div>
+
+      <div class="input-group">
+        <label for="education">التعليم والشهادات</label>
+        <textarea id="education" rows="4" placeholder="مثال:&#10;جامعة الجزائر | ليسانس في الاقتصاد (2021)&#10;معهد التكوين | إدارة الأعمال (2022)"></textarea>
+      </div>
+
+      <div class="input-group">
+        <label for="skills">المهارات (سطر لكل مهارة أو افصل بفاصلة)</label>
+        <textarea id="skills" rows="3" placeholder="التواصل الفعال, قيادة الفريق, حل المشكلات, Office"></textarea>
+      </div>
+
+      <div class="input-group">
+        <label for="languages">اللغات (سطر لكل لغة أو افصل بفاصلة)</label>
+        <textarea id="languages" rows="2" placeholder="العربية: اللغة الأم, الفرنسية: جيد جداً, الإنجليزية: جيد"></textarea>
+      </div>
+    </section>
+
+    <!-- قسم المعاينة المباشرة (بنفس ستايل الصورة) -->
+    <section class="preview-section">
+      <div class="cv-paper" id="cvPaper">
+
+        <!-- العمود الجانبي ذو الإطار الأسود -->
+        <aside class="cv-sidebar">
+          <div class="photo-box" id="photoBox">
+            <img id="previewPhoto" src="" alt="الصورة الشخصية" style="display: none;">
+            <div id="photoPlaceholder" class="photo-placeholder">صورة شخصية</div>
+          </div>
+
+          <div class="side-block">
+            <h3 id="titleSummary">نبذة عني</h3>
+            <p id="previewSummary" class="pre-wrap">اكتب نبذة مختصرة عنك لتظهر هنا...</p>
+          </div>
+
+          <div class="side-block">
+            <h3 id="titleContact">التواصل</h3>
+            <ul class="contact-list">
+              <li><span class="icon-circle">☎</span> <span id="previewPhone">0550 00 00 00</span></li>
+              <li><span class="icon-circle">✉</span> <span id="previewEmail">email@example.com</span></li>
+              <li><span class="icon-circle">⌖</span> <span id="previewLocation">الجزائر</span></li>
+            </ul>
+          </div>
+
+          <div class="side-block">
+            <h3 id="titleMoreInfo">معلومات إضافية</h3>
+            <p id="previewMoreInfo" class="pre-wrap">- رخصة السياقة&#10;- متاح للعمل</p>
+          </div>
+        </aside>
+
+        <!-- المساحة الرئيسية -->
+        <div class="cv-main">
+          <header class="cv-main-header">
+            <h1 id="previewName">الاسم الكامل</h1>
+            <p id="previewJob" class="cv-job">المسمى الوظيفي</p>
+          </header>
+
+          <div class="main-block">
+            <h3 id="titleExperience">الخبرات المهنية</h3>
+            <p id="previewExperience" class="pre-wrap">أضف خبراتك السابقة لتظهر هنا...</p>
+          </div>
+
+          <div class="main-block">
+            <h3 id="titleEducation">التعليم والشهادات</h3>
+            <p id="previewEducation" class="pre-wrap">أضف شهاداتك ومسارك الدراسي...</p>
+          </div>
+
+          <div class="bottom-grid">
+            <div class="main-block">
+              <h3 id="titleSkills">المهارات</h3>
+              <ul id="previewSkills" class="clean-list"></ul>
+            </div>
+
+            <div class="main-block">
+              <h3 id="titleLanguages">اللغات</h3>
+              <ul id="previewLanguages" class="clean-list"></ul>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
