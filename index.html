@@ -1,156 +1,165 @@
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>منشئ السيرة الذاتية - التصميم الفاخر</title>
-  <link rel="stylesheet" href="style.css">
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CV Builder — صانع السيرة الذاتية (الجزائر)</title>
+  <link rel="stylesheet" href="style.css" />
 </head>
 <body>
-
-  <!-- الشريط العلوي -->
   <header class="app-header no-print">
-    <h1>منشئ السيرة الذاتية (CV)</h1>
+    <div class="brand">
+      <h1>CV Builder</h1>
+      <span class="badge" id="freeBadge">مجاني 100% — تحميل PDF مباشر بلا تسجيل ولا علامة مائية</span>
+    </div>
     <div class="header-actions">
-      <button id="toggleLangBtn" class="btn-secondary">Français / العربية</button>
-      <button id="resetBtn" class="btn-danger">مسح الكل</button>
-      <button id="printBtn" class="btn-primary">تحميل / طباعة PDF</button>
+      <div class="theme-picker" title="تغيير اللون">
+        <button class="swatch" data-color="#111111" style="background:#111111" aria-label="أسود"></button>
+        <button class="swatch" data-color="#8b6b23" style="background:#8b6b23" aria-label="ذهبي"></button>
+        <button class="swatch" data-color="#1f3a52" style="background:#1f3a52" aria-label="أزرق داكن"></button>
+        <button class="swatch" data-color="#5c2a3a" style="background:#5c2a3a" aria-label="عنابي"></button>
+      </div>
+      <button id="langToggle" class="btn btn-outline">Français</button>
+      <button id="resetBtn" class="btn btn-outline">تفريغ</button>
+      <button id="printBtn" class="btn btn-primary">تحميل PDF / طباعة</button>
     </div>
   </header>
 
-  <!-- المحتوى الرئيسي -->
-  <main class="container">
+  <main class="workspace">
+    <!-- استمارة الإدخال -->
+    <aside class="editor no-print">
+      <section class="form-section">
+        <h2 data-i18n="secPersonal">المعلومات الشخصية</h2>
 
-    <!-- قسم الاستمارة -->
-    <section class="form-section no-print">
-      <h2>أدخل معلوماتك</h2>
-
-      <div class="input-group">
-        <label for="photoInput" id="labelPhoto">الصورة الشخصية (اختياري)</label>
-        <input type="file" id="photoInput" accept="image/*">
-      </div>
-
-      <div class="input-group">
-        <label for="fullName">الاسم الكامل</label>
-        <input type="text" id="fullName" placeholder="مثال: إيلينا فوينتيس / سارة مرمور">
-      </div>
-
-      <div class="input-group">
-        <label for="jobTitle">المسمى الوظيفي</label>
-        <input type="text" id="jobTitle" placeholder="مثال: مديرة مبيعات / مصممة">
-      </div>
-
-      <div class="row">
-        <div class="input-group">
-          <label for="phone">رقم الهاتف</label>
-          <input type="tel" id="phone" placeholder="0550 00 00 00">
+        <label for="photoInput" data-i18n="lblPhoto">الصورة الشخصية (أبيض وأسود تلقائياً)</label>
+        <div class="photo-row">
+          <input type="file" id="photoInput" accept="image/*" />
+          <button type="button" id="removePhotoBtn" class="btn btn-small">حذف الصورة</button>
         </div>
-        <div class="input-group">
-          <label for="email">البريد الإلكتروني</label>
-          <input type="email" id="email" placeholder="name@email.com">
-        </div>
-      </div>
 
-      <div class="input-group">
-        <label for="location">العنوان / الولاية</label>
-        <input type="text" id="location" placeholder="مثال: الجزائر العاصمة">
-      </div>
+        <label for="fullName" data-i18n="lblName">الاسم الكامل</label>
+        <input type="text" id="fullName" data-i18n-ph="phName" placeholder="مثال: ياسين منصور" />
 
-      <div class="input-group">
-        <label for="summary">نبذة عني</label>
-        <textarea id="summary" rows="3" placeholder="اكتب جملتين تعرّف فيها بنفسك وطموحك..."></textarea>
-      </div>
+        <label for="jobTitle" data-i18n="lblJob">المنصب المطلوب / التخصص</label>
+        <input type="text" id="jobTitle" data-i18n-ph="phJob" placeholder="مثال: مهندس إعلام آلي / طالب متربص" />
 
-      <div class="input-group">
-        <label for="moreInfo">معلومات إضافية (سطر لكل معلومة)</label>
-        <textarea id="moreInfo" rows="3" placeholder="- رخصة السياقة&#10;- متاح للعمل فوراً&#10;- إمكانية التنقل"></textarea>
-      </div>
+        <label for="phone" data-i18n="lblPhone">رقم الهاتف</label>
+        <input type="text" id="phone" placeholder="05XX XX XX XX" />
 
-      <div class="input-group">
-        <label for="experience">الخبرات المهنية</label>
-        <textarea id="experience" rows="5" placeholder="مثال:&#10;وكيلة تجارية | شركة العقار (2022 - 2025)&#10;- متابعة الزبائن وتحقيق المبيعات&#10;- إعداد العروض وخطط التسويق"></textarea>
-      </div>
+        <label for="email" data-i18n="lblEmail">البريد الإلكتروني</label>
+        <input type="email" id="email" placeholder="name@example.com" />
 
-      <div class="input-group">
-        <label for="education">التعليم والشهادات</label>
-        <textarea id="education" rows="4" placeholder="مثال:&#10;جامعة الجزائر | ليسانس في الاقتصاد (2021)&#10;معهد التكوين | إدارة الأعمال (2022)"></textarea>
-      </div>
+        <label for="address" data-i18n="lblAddress">العنوان</label>
+        <input type="text" id="address" data-i18n-ph="phAddress" placeholder="مثال: الجزائر العاصمة" />
 
-      <div class="input-group">
-        <label for="skills">المهارات (سطر لكل مهارة أو افصل بفاصلة)</label>
-        <textarea id="skills" rows="3" placeholder="التواصل الفعال, قيادة الفريق, حل المشكلات, Office"></textarea>
-      </div>
+        <label for="summary" data-i18n="lblSummary">نبذة شخصية / الهدف المهني</label>
+        <textarea id="summary" rows="3" data-i18n-ph="phSummary" placeholder="فقرة قصيرة تعرّف بنفسك، مهاراتك، وما تبحث عنه..."></textarea>
+      </section>
 
-      <div class="input-group">
-        <label for="languages">اللغات (سطر لكل لغة أو افصل بفاصلة)</label>
-        <textarea id="languages" rows="2" placeholder="العربية: اللغة الأم, الفرنسية: جيد جداً, الإنجليزية: جيد"></textarea>
-      </div>
-    </section>
+      <section class="form-section">
+        <h2 data-i18n="secDZ">معلومات إضافية (خاصة بالجزائر - اختياري)</h2>
+        <p class="hint" data-i18n="hintDZ">أي خانة تتركيها فارغة تختفي تلقائياً من السيرة الذاتية.</p>
 
-    <!-- قسم المعاينة المباشرة (بنفس ستايل الصورة) -->
-    <section class="preview-section">
-      <div class="cv-paper" id="cvPaper">
+        <label for="wilaya" data-i18n="lblWilaya">الولاية / البلدية</label>
+        <input type="text" id="wilaya" data-i18n-ph="phWilaya" placeholder="مثال: 16 - الجزائر / الرويبة" />
 
-        <!-- العمود الجانبي ذو الإطار الأسود -->
+        <label for="birthInfo" data-i18n="lblBirth">تاريخ ومكان الميلاد</label>
+        <input type="text" id="birthInfo" data-i18n-ph="phBirth" placeholder="مثال: 15/04/2001 - الجزائر" />
+
+        <label for="familyStatus" data-i18n="lblFamily">الحالة العائلية</label>
+        <select id="familyStatus">
+          <option value="" data-i18n="optHide">— إخفاء —</option>
+          <option value="single" data-i18n="optSingle">أعزب / عزباء</option>
+          <option value="married" data-i18n="optMarried">متزوج / متزوجة</option>
+        </select>
+
+        <label for="militaryStatus" data-i18n="lblMilitary">الوضعية تجاه الخدمة الوطنية</label>
+        <select id="militaryStatus">
+          <option value="" data-i18n="optHide">— إخفاء —</option>
+          <option value="done" data-i18n="optDone">مؤدّى</option>
+          <option value="exempt" data-i18n="optExempt">معفى</option>
+          <option value="deferred" data-i18n="optDeferred">مؤجّل</option>
+          <option value="na" data-i18n="optNA">غير معني</option>
+        </select>
+
+        <label for="drivingLicense" data-i18n="lblLicense">رخصة السياقة</label>
+        <select id="drivingLicense">
+          <option value="" data-i18n="optHide">— إخفاء —</option>
+          <option value="B" data-i18n="optLicB">صنف B</option>
+          <option value="A, B" data-i18n="optLicAB">صنف A و B</option>
+          <option value="C" data-i18n="optLicC">صنف C</option>
+          <option value="D" data-i18n="optLicD">صنف D</option>
+          <option value="none" data-i18n="optLicNone">لا توجد</option>
+        </select>
+      </section>
+
+      <section class="form-section">
+        <h2 data-i18n="secExp">الخبرات والتربصات (كل سطر عنصر)</h2>
+        <textarea id="experience" rows="4" data-i18n-ph="phExp" placeholder="2025 - 2026 | متربص تطوير ويب - مؤسسة ... | إنجاز واجهة المستخدم...&#10;2024 | بائع / استقبال - ... | خدمة الزبائن وتنظيم الملفات..."></textarea>
+
+        <h2 data-i18n="secEdu">التكوين والشهادات (كل سطر عنصر)</h2>
+        <textarea id="education" rows="3" data-i18n-ph="phEdu" placeholder="2024 - 2026 | ماستر إعلام آلي - جامعة هواري بومدين&#10;2021 | شهادة البكالوريا - شعبة علوم تجريبية"></textarea>
+
+        <h2 data-i18n="secSkills">المهارات (مفصولة بفاصلة)</h2>
+        <textarea id="skills" rows="2" data-i18n-ph="phSkills" placeholder="Word, Excel, HTML/CSS, العمل ضمن فريق, التنظيم"></textarea>
+
+        <h2 data-i18n="secLangs">اللغات (كل سطر لغة)</h2>
+        <textarea id="languages" rows="2" data-i18n-ph="phLangs" placeholder="العربية: اللغة الأم&#10;الفرنسية: جيد جداً&#10;الإنجليزية: متوسط"></textarea>
+      </section>
+    </aside>
+
+    <!-- معاينة السيرة الذاتية A4 -->
+    <section class="preview-wrapper">
+      <article id="cvPaper" class="cv-paper">
         <aside class="cv-sidebar">
-          <div class="photo-box" id="photoBox">
-            <img id="previewPhoto" src="" alt="الصورة الشخصية" style="display: none;">
-            <div id="photoPlaceholder" class="photo-placeholder">صورة شخصية</div>
+          <div class="photo-box" id="previewPhotoBox" style="display:none;">
+            <img id="previewPhoto" alt="Photo" />
           </div>
 
           <div class="side-block">
-            <h3 id="titleSummary">نبذة عني</h3>
-            <p id="previewSummary" class="pre-wrap">اكتب نبذة مختصرة عنك لتظهر هنا...</p>
+            <h3 data-i18n="pContact">التواصل</h3>
+            <ul id="previewContact" class="side-list"></ul>
           </div>
 
-          <div class="side-block">
-            <h3 id="titleContact">التواصل</h3>
-            <ul class="contact-list">
-              <li><span class="icon-circle">☎</span> <span id="previewPhone">0550 00 00 00</span></li>
-              <li><span class="icon-circle">✉</span> <span id="previewEmail">email@example.com</span></li>
-              <li><span class="icon-circle">⌖</span> <span id="previewLocation">الجزائر</span></li>
-            </ul>
+          <div class="side-block" id="dzBlock" style="display:none;">
+            <h3 data-i18n="pDZ">معلومات إضافية</h3>
+            <ul id="previewDZ" class="side-list"></ul>
           </div>
 
-          <div class="side-block">
-            <h3 id="titleMoreInfo">معلومات إضافية</h3>
-            <p id="previewMoreInfo" class="pre-wrap">- رخصة السياقة&#10;- متاح للعمل</p>
+          <div class="side-block" id="skillsBlock" style="display:none;">
+            <h3 data-i18n="pSkills">المهارات</h3>
+            <ul id="previewSkills" class="tags-list"></ul>
+          </div>
+
+          <div class="side-block" id="langsBlock" style="display:none;">
+            <h3 data-i18n="pLangs">اللغات</h3>
+            <ul id="previewLangs" class="side-list"></ul>
           </div>
         </aside>
 
-        <!-- المساحة الرئيسية -->
         <div class="cv-main">
-          <header class="cv-main-header">
+          <header class="cv-head">
             <h1 id="previewName">الاسم الكامل</h1>
-            <p id="previewJob" class="cv-job">المسمى الوظيفي</p>
+            <p id="previewJob" class="job-title">المنصب المطلوب</p>
           </header>
 
-          <div class="main-block">
-            <h3 id="titleExperience">الخبرات المهنية</h3>
-            <p id="previewExperience" class="pre-wrap">أضف خبراتك السابقة لتظهر هنا...</p>
-          </div>
+          <section class="main-block" id="summaryBlock" style="display:none;">
+            <h2 data-i18n="pSummary">نبذة شخصية</h2>
+            <p id="previewSummary"></p>
+          </section>
 
-          <div class="main-block">
-            <h3 id="titleEducation">التعليم والشهادات</h3>
-            <p id="previewEducation" class="pre-wrap">أضف شهاداتك ومسارك الدراسي...</p>
-          </div>
+          <section class="main-block" id="expBlock" style="display:none;">
+            <h2 data-i18n="pExp">الخبرات والتربصات</h2>
+            <div id="previewExp" class="items-list"></div>
+          </section>
 
-          <div class="bottom-grid">
-            <div class="main-block">
-              <h3 id="titleSkills">المهارات</h3>
-              <ul id="previewSkills" class="clean-list"></ul>
-            </div>
-
-            <div class="main-block">
-              <h3 id="titleLanguages">اللغات</h3>
-              <ul id="previewLanguages" class="clean-list"></ul>
-            </div>
-          </div>
+          <section class="main-block" id="eduBlock" style="display:none;">
+            <h2 data-i18n="pEdu">التكوين والشهادات</h2>
+            <div id="previewEdu" class="items-list"></div>
+          </section>
         </div>
-
-      </div>
+      </article>
     </section>
-
   </main>
 
   <script src="script.js"></script>
