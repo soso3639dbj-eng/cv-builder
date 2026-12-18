@@ -148,6 +148,15 @@ let state = {
   data: {}
 };
 
+function byId(id) {
+  return document.getElementById(id);
+}
+
+function setText(id, text) {
+  const el = byId(id);
+  if (el && text) el.textContent = text;
+}
+
 function loadState() {
   try {
     const saved = JSON.parse(localStorage.getItem(STORAGE_KEY));
@@ -167,15 +176,15 @@ function applyTheme(color) {
 }
 
 function applyLang() {
-  const t = i18n[state.lang];
+  const t = i18n[state.lang] || i18n.ar;
   document.documentElement.lang = state.lang;
   document.documentElement.dir = t.dir;
 
-  document.getElementById("langToggle").textContent = t.toggle;
-  document.getElementById("freeBadge").textContent = t.freeBadge;
-  document.getElementById("resetBtn").textContent = t.reset;
-  document.getElementById("printBtn").textContent = t.print;
-  document.getElementById("removePhotoBtn").textContent = t.removePhoto;
+  setText("langToggle", t.toggle);
+  setText("freeBadge", t.freeBadge);
+  setText("resetBtn", t.reset);
+  setText("printBtn", t.print);
+  setText("removePhotoBtn", t.removePhoto);
 
   document.querySelectorAll("[data-i18n]").forEach((el) => {
     const key = el.getAttribute("data-i18n");
@@ -192,13 +201,13 @@ function applyLang() {
 
 function syncInputs() {
   fields.forEach((id) => {
-    const el = document.getElementById(id);
+    const el = byId(id);
     if (el) el.value = state.data[id] || "";
   });
 }
 
 function mapSelectText(selectId, value) {
-  const t = i18n[state.lang];
+  const t = i18n[state.lang] || i18n.ar;
   const map = {
     familyStatus: { single: t.optSingle, married: t.optMarried },
     militaryStatus: { done: t.optDone, exempt: t.optExempt, deferred: t.optDeferred, na: t.optNA },
@@ -208,6 +217,7 @@ function mapSelectText(selectId, value) {
 }
 
 function renderListItems(container, rawText) {
+  if (!container) return false;
   container.innerHTML = "";
   const lines = (rawText || "").split("\n").map((s) => s.trim()).filter(Boolean);
   lines.forEach((line) => {
@@ -242,148 +252,176 @@ function renderListItems(container, rawText) {
 }
 
 function render() {
-  const t = i18n[state.lang];
-  const d = state.data;
+  const t = i18n[state.lang] || i18n.ar;
+  const d = state.data || {};
 
-  document.getElementById("previewName").textContent = (d.fullName || "").trim() || t.defName;
-  document.getElementById("previewJob").textContent = (d.jobTitle || "").trim() || t.defJob;
+  setText("previewName", (d.fullName || "").trim() || t.defName);
+  setText("previewJob", (d.jobTitle || "").trim() || t.defJob);
 
-  // الصورة
-  const photoBox = document.getElementById("previewPhotoBox");
-  const photoImg = document.getElementById("previewPhoto");
-  if (state.photo) {
-    photoImg.src = state.photo;
-    photoBox.style.display = "block";
-  } else {
-    photoBox.style.display = "none";
+  const photoBox = byId("previewPhotoBox");
+  const photoImg = byId("previewPhoto");
+  if (photoBox && photoImg) {
+    if (state.photo) {
+      photoImg.src = state.photo;
+      photoBox.style.display = "block";
+    } else {
+      photoBox.style.display = "none";
+    }
   }
 
-  // التواصل
-  const contactUl = document.getElementById("previewContact");
-  contactUl.innerHTML = "";
-  [d.phone, d.email, d.address].map((v) => (v || "").trim()).filter(Boolean).forEach((val) => {
-    const li = document.createElement("li");
-    li.textContent = val;
-    contactUl.appendChild(li);
-  });
+  const contactUl = byId("previewContact");
+  if (contactUl) {
+    contactUl.innerHTML = "";
+    [d.phone, d.email, d.address].map((v) => (v || "").trim()).filter(Boolean).forEach((val) => {
+      const li = document.createElement("li");
+      li.textContent = val;
+      contactUl.appendChild(li);
+    });
+  }
 
-  // معلومات الجزائر الاختيارية
-  const dzUl = document.getElementById("previewDZ");
-  dzUl.innerHTML = "";
-  const dzEntries = [
-    [t.dzLabels.wilaya, (d.wilaya || "").trim()],
-    [t.dzLabels.birth, (d.birthInfo || "").trim()],
-    [t.dzLabels.family, mapSelectText("familyStatus", d.familyStatus)],
-    [t.dzLabels.military, mapSelectText("militaryStatus", d.militaryStatus)],
-    [t.dzLabels.license, mapSelectText("drivingLicense", d.drivingLicense)]
-  ].filter(([, v]) => Boolean(v));
+  const dzUl = byId("previewDZ");
+  const dzBlock = byId("dzBlock");
+  if (dzUl && dzBlock) {
+    dzUl.innerHTML = "";
+    const dzEntries = [
+      [t.dzLabels.wilaya, (d.wilaya || "").trim()],
+      [t.dzLabels.birth, (d.birthInfo || "").trim()],
+      [t.dzLabels.family, mapSelectText("familyStatus", d.familyStatus)],
+      [t.dzLabels.military, mapSelectText("militaryStatus", d.militaryStatus)],
+      [t.dzLabels.license, mapSelectText("drivingLicense", d.drivingLicense)]
+    ].filter(([, v]) => Boolean(v));
 
-  dzEntries.forEach(([label, val]) => {
-    const li = document.createElement("li");
-    li.innerHTML = `<strong>${label}:</strong> `;
-    li.appendChild(document.createTextNode(val));
-    dzUl.appendChild(li);
-  });
-  document.getElementById("dzBlock").style.display = dzEntries.length ? "block" : "none";
+    dzEntries.forEach(([label, val]) => {
+      const li = document.createElement("li");
+      li.innerHTML = `<strong>${label}:</strong> `;
+      li.appendChild(document.createTextNode(val));
+      dzUl.appendChild(li);
+    });
+    dzBlock.style.display = dzEntries.length ? "block" : "none";
+  }
 
-  // النبذة
-  const hasSummary = Boolean((d.summary || "").trim());
-  document.getElementById("previewSummary").textContent = (d.summary || "").trim();
-  document.getElementById("summaryBlock").style.display = hasSummary ? "block" : "none";
+  const summaryEl = byId("previewSummary");
+  const summaryBlock = byId("summaryBlock");
+  if (summaryEl && summaryBlock) {
+    const txt = (d.summary || "").trim();
+    summaryEl.textContent = txt;
+    summaryBlock.style.display = txt ? "block" : "none";
+  }
 
-  // الخبرات والتكوين
-  const hasExp = renderListItems(document.getElementById("previewExp"), d.experience);
-  document.getElementById("expBlock").style.display = hasExp ? "block" : "none";
+  const expBlock = byId("expBlock");
+  const hasExp = renderListItems(byId("previewExp"), d.experience);
+  if (expBlock) expBlock.style.display = hasExp ? "block" : "none";
 
-  const hasEdu = renderListItems(document.getElementById("previewEdu"), d.education);
-  document.getElementById("eduBlock").style.display = hasEdu ? "block" : "none";
+  const eduBlock = byId("eduBlock");
+  const hasEdu = renderListItems(byId("previewEdu"), d.education);
+  if (eduBlock) eduBlock.style.display = hasEdu ? "block" : "none";
 
-  // المهارات
-  const skillsUl = document.getElementById("previewSkills");
-  skillsUl.innerHTML = "";
-  const skills = (d.skills || "").split(",").map((s) => s.trim()).filter(Boolean);
-  skills.forEach((s) => {
-    const li = document.createElement("li");
-    li.textContent = s;
-    skillsUl.appendChild(li);
-  });
-  document.getElementById("skillsBlock").style.display = skills.length ? "block" : "none";
+  const skillsUl = byId("previewSkills");
+  const skillsBlock = byId("skillsBlock");
+  if (skillsUl && skillsBlock) {
+    skillsUl.innerHTML = "";
+    const skills = (d.skills || "").split(",").map((s) => s.trim()).filter(Boolean);
+    skills.forEach((s) => {
+      const li = document.createElement("li");
+      li.textContent = s;
+      skillsUl.appendChild(li);
+    });
+    skillsBlock.style.display = skills.length ? "block" : "none";
+  }
 
-  // اللغات
-  const langsUl = document.getElementById("previewLangs");
-  langsUl.innerHTML = "";
-  const langs = (d.languages || "").split("\n").map((s) => s.trim()).filter(Boolean);
-  langs.forEach((l) => {
-    const li = document.createElement("li");
-    li.textContent = l;
-    langsUl.appendChild(li);
-  });
-  document.getElementById("langsBlock").style.display = langs.length ? "block" : "none";
+  const langsUl = byId("previewLangs");
+  const langsBlock = byId("langsBlock");
+  if (langsUl && langsBlock) {
+    langsUl.innerHTML = "";
+    const langs = (d.languages || "").split("\n").map((s) => s.trim()).filter(Boolean);
+    langs.forEach((l) => {
+      const li = document.createElement("li");
+      li.textContent = l;
+      langsUl.appendChild(li);
+    });
+    langsBlock.style.display = langs.length ? "block" : "none";
+  }
 }
 
-// الأحداث
-loadState();
-applyTheme(state.accent);
-syncInputs();
-applyLang();
-
-fields.forEach((id) => {
-  const el = document.getElementById(id);
-  if (!el) return;
-  el.addEventListener("input", () => {
-    state.data[id] = el.value;
-    saveState();
-    render();
-  });
-  el.addEventListener("change", () => {
-    state.data[id] = el.value;
-    saveState();
-    render();
-  });
-});
-
-document.getElementById("langToggle").addEventListener("click", () => {
-  state.lang = state.lang === "ar" ? "fr" : "ar";
-  saveState();
-  applyLang();
-});
-
-document.querySelectorAll(".swatch").forEach((btn) => {
-  btn.addEventListener("click", () => {
-    applyTheme(btn.dataset.color);
-    saveState();
-  });
-});
-
-document.getElementById("photoInput").addEventListener("change", (e) => {
-  const file = e.target.files[0];
-  if (!file) return;
-  const reader = new FileReader();
-  reader.onload = () => {
-    state.photo = reader.result;
-    saveState();
-    render();
-  };
-  reader.readAsDataURL(file);
-});
-
-document.getElementById("removePhotoBtn").addEventListener("click", () => {
-  state.photo = "";
-  document.getElementById("photoInput").value = "";
-  saveState();
-  render();
-});
-
-document.getElementById("resetBtn").addEventListener("click", () => {
-  if (!confirm(i18n[state.lang].confirmReset)) return;
-  state.data = {};
-  state.photo = "";
-  document.getElementById("photoInput").value = "";
+function init() {
+  loadState();
+  applyTheme(state.accent);
   syncInputs();
-  saveState();
-  render();
-});
+  applyLang();
 
-document.getElementById("printBtn").addEventListener("click", () => {
-  window.print();
-});
+  fields.forEach((id) => {
+    const el = byId(id);
+    if (!el) return;
+    const handler = () => {
+      state.data[id] = el.value;
+      saveState();
+      render();
+    };
+    el.addEventListener("input", handler);
+    el.addEventListener("change", handler);
+  });
+
+  const langBtn = byId("langToggle");
+  if (langBtn) {
+    langBtn.addEventListener("click", () => {
+      state.lang = state.lang === "ar" ? "fr" : "ar";
+      saveState();
+      applyLang();
+    });
+  }
+
+  document.querySelectorAll(".swatch").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      applyTheme(btn.dataset.color);
+      saveState();
+    });
+  });
+
+  const photoInput = byId("photoInput");
+  if (photoInput) {
+    photoInput.addEventListener("change", (e) => {
+      const file = e.target.files && e.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = () => {
+        state.photo = reader.result;
+        saveState();
+        render();
+      };
+      reader.readAsDataURL(file);
+    });
+  }
+
+  const removePhotoBtn = byId("removePhotoBtn");
+  if (removePhotoBtn) {
+    removePhotoBtn.addEventListener("click", () => {
+      state.photo = "";
+      if (photoInput) photoInput.value = "";
+      saveState();
+      render();
+    });
+  }
+
+  const resetBtn = byId("resetBtn");
+  if (resetBtn) {
+    resetBtn.addEventListener("click", () => {
+      const t = i18n[state.lang] || i18n.ar;
+      if (!confirm(t.confirmReset)) return;
+      state.data = {};
+      state.photo = "";
+      if (photoInput) photoInput.value = "";
+      syncInputs();
+      saveState();
+      render();
+    });
+  }
+
+  const printBtn = byId("printBtn");
+  if (printBtn) {
+    printBtn.addEventListener("click", () => {
+      window.print();
+    });
+  }
+}
+
+document.addEventListener("DOMContentLoaded", init);
